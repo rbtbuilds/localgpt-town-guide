@@ -1,0 +1,25 @@
+{
+  "name": "@localgpt/evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval": "tsx src/eval-runner.ts",
+    "eval:skip-judge": "tsx src/eval-runner.ts --skip-judge",
+    "eval:redteam": "tsx src/eval-runner.ts --tasks tasks-redteam.json --round REDTEAM",
+    "gen-tasks": "tsx scripts/gen-tasks.ts",
+    "verify-models": "tsx scripts/verify-models.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.36.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

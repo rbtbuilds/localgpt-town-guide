@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+/*
+ * Brand palette -- locked 2026-05-28 (coastal / maritime / Dorset).
+ * Values are referenced as tokens via @theme below so Tailwind utilities
+ * like `bg-chalk`, `text-harbour-navy`, `border-weathered` resolve.
+ */
+:root {
+  --color-harbour-navy: #0E2A4E;
+  --color-chalk: #F8F5EE;
+  --color-sand: #E9D9B7;
+  --color-weathered: #C5B89B;
+  --color-ink: #1A1A1A;
+  --color-slate: #4A5260;
+
+  /* TownLayout sets this from town.config.primary_color at request time.
+     The default below is the brand spine value -- if a town doesn't override
+     it, harbour-navy wins. */
+  --brand: var(--color-harbour-navy);
+
+  /* Body colors -- chalk surface, ink text. */
+  --background: var(--color-chalk);
+  --foreground: var(--color-ink);
+
+  /* ============================================================
+   * UI-refresh token EXTENSIONS (Wave 2b). ADDITIVE ONLY.
+   * Every value below is DERIVED from the six locked color tokens
+   * above (navy-tinted shadows, sand/chalk surfaces) so cohesion
+   * is automatic. No new hues are introduced.
+   * ============================================================ */
+
+  /* ---- Elevation / shadow scale (navy-tinted, never pure black) ---- */
+  --shadow-color: 14 42 78; /* harbour-navy as R G B for alpha mixing */
+  --elev-0: none;
+  --elev-1: 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --elev-2: 0 4px 12px -2px rgb(var(--shadow-color) / 0.1);
+  --elev-3: 0 12px 28px -8px rgb(var(--shadow-color) / 0.14);
+  --elev-4: 0 24px 56px -20px rgb(var(--shadow-color) / 0.22);
+  /* Card hover bloom (matches the existing composer shadow vocabulary) */
+  --elev-hover: 0 18px 40px -22px rgb(var(--shadow-color) / 0.35);
+  /* Inner top highlight for "machined" surfaces (subtle, optional) */
+  --inset-highlight: inset 0 1px 0 rgb(248 245 238 / 0.6);
+
+  /* ---- Motion: durations ---- */
+  --dur-instant: 100ms; /* press feedback */
+  --dur-fast: 160ms; /* hover, color, small popovers */
+  --dur-base: 220ms; /* dropdowns, chips, selects */
+  --dur-slow: 320ms; /* modals, drawers, reveals (cap for UI) */
+  --dur-reveal: 600ms; /* scroll-in entrances ONLY (not interactive) */
+
+  /* ---- Motion: easings (strong custom curves; never linear for UI) ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entrances, feedback */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* on-screen morph */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* iOS-like drawer/sheet */
+
+  /* ---- Motion: spring params (only where a JS lib is used) ---- */
+  --spring-duration: 0.5s;
+  --spring-bounce: 0.18; /* subtle; keep 0.1-0.3 */
+
+  /* ---- State colors (derived from palette; NOT new hues) ---- */
+  --state-success: #2f6b4f; /* muted coastal green, sub-80% sat */
+  --state-success-surface: #e6efe9;
+  --state-warning: #7d5413; /* weathered-amber, darkened to >= 4.5:1 on sand surface */
+  --state-warning-surface: var(--color-sand);
+  --state-error: #9b2c2c; /* desaturated brick, not #ef4444 */
+  --state-error-surface: #f4e3e1;
+  --state-info: var(--color-harbour-navy);
+  --state-info-surface: #e7ecf2;
+
+  /* ---- Focus ring (formalize the existing rule as tokens) ---- */
+  --focus-ring-color: var(--brand);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ---- Surface fills (named so portal/auth reuse town vocabulary) ---- */
+  --surface-card: var(--color-chalk);
+  --surface-sunk: #f2eee4; /* one notch under chalk for input wells / page bg */
+  --hairline: rgb(197 184 155 / 0.6); /* weathered/60 -- canonical divider */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-harbour-navy: var(--color-harbour-navy);
+  --color-chalk: var(--color-chalk);
+  --color-sand: var(--color-sand);
+  --color-weathered: var(--color-weathered);
+  --color-ink: var(--color-ink);
+  --color-slate: var(--color-slate);
+  --color-brand: var(--brand);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  /* State colors + sunk surface, made Tailwind-addressable (mirror pattern). */
+  --color-success: var(--state-success);
+  --color-warning: var(--state-warning);
+  --color-error: var(--state-error);
+  --color-surface-sunk: var(--surface-sunk);
+}
+
+/*
+ * We deliberately do NOT honour prefers-color-scheme: dark in this pass.
+ * The brand spine is sun-soaked / chalk-on-navy and a forced dark inversion
+ * makes the photography read cold. Revisit if/when a dark variant is
+ * commissioned.
+ */
+
+html {
+  /* Anchored in-page jumps (#section links on business / ask) must clear the
+   * sticky header so the target heading is not parked beneath it. Individual
+   * sections also set scroll-mt-32; this is the global floor. */
+  scroll-padding-top: 6rem;
+  /* Belt-and-braces against horizontal scroll: a stray wide descendant must
+   * never widen the document. The viewport meta already locks width; this
+   * clamps the document box so mobile never side-scrolls. overflow-x:hidden on
+   * html (not body) keeps position:sticky working. */
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Match html so neither box introduces a horizontal scrollbar on mobile. */
+  overflow-x: hidden;
+}
+
+/* Focus ring uses harbour-navy for the brand-default; pages that override
+ * --brand inherit that color automatically. Now token-driven. */
+*:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ============================================================
+ * Motion layer (Wave 2b). transform / opacity / blur only.
+ * Every keyframe below has a reduced-motion override at the end.
+ * ============================================================ */
+
+/* Scroll-in reveal: paired with IntersectionObserver toggling
+ * [data-reveal] -> [data-reveal="in"]. Reserve no layout (opacity
+ * + transform only) so CLS stays ~0. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(4px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out),
+    filter var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* Staggered entrance for prompt clusters / chips on first paint. */
+@keyframes ui-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ui-rise {
+  animation: ui-rise var(--dur-base) var(--ease-out) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* Materialize: streamed-answer bubble first-paint (mask imperfect edges). */
+@keyframes ui-materialize {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.ui-materialize {
+  animation: ui-materialize var(--dur-base) var(--ease-out) both;
+}
+
+/* Thinking dots -- navy-on-chalk inverse inside the submit button. */
+@keyframes ui-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+.ui-dot {
+  animation: ui-dot 800ms var(--ease-in-out) infinite;
+}
+
+/* Streaming caret -- the text edge while the answer streams in. A soft
+ * opacity blink (not a hard blink, not a generic pulse) so it reads as a
+ * live cursor, not a loading spinner. Sits inline at the end of the prose. */
+@keyframes ui-caret {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scaleY(0.86);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+.ui-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  background: var(--color-harbour-navy);
+  transform-origin: center bottom;
+  animation: ui-caret 1.1s var(--ease-in-out) infinite;
+}
+
+/* First-token settle -- when the assistant bubble swaps from the thinking
+ * dots to the first streamed word, the dot row hands off with a tiny
+ * upward settle so the transition reads intentional, not a flicker. */
+@keyframes ui-settle {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ui-settle {
+  animation: ui-settle var(--dur-fast) var(--ease-out) both;
+}
+
+/* Live indicator -- a calm breathing dot for "your listing is live now"
+ * status chips. Slow, low-contrast breathe (NOT a hard blink / alert pulse)
+ * so it reads as a steady heartbeat, not a notification. */
+@keyframes ui-breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.ui-breathe {
+  animation: ui-breathe 2.4s var(--ease-in-out) infinite;
+}
+
+/* Skeleton shimmer sweep (offers / merchant grids). */
+@keyframes ui-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.ui-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-sunk);
+}
+.ui-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(248 245 238 / 0.65),
+    transparent
+  );
+  animation: ui-shimmer 1.6s var(--ease-in-out) infinite;
+}
+
+/* Hover lift -- gated to fine pointers so touch never sticks a hover state. */
+@media (hover: hover) and (pointer: fine) {
+  .ui-lift {
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .ui-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--elev-hover);
+  }
+}
+
+/* View Transitions: tasteful cross-fade for route changes where supported.
+ * The @view-transition at-rule opts same-origin navigations into the default
+ * cross-fade with no JS. Unsupported browsers ignore it (graceful fallback). */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--dur-slow);
+    animation-timing-function: var(--ease-out);
+  }
+}
+
+/* ---- Reduced-motion: keep comprehension cues, drop movement ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .ui-skeleton::after {
+    display: none;
+  }
+  /* Caret holds a static, fully-visible bar (no blink) so the streaming edge
+   * stays a clear comprehension cue without movement. */
+  .ui-caret {
+    opacity: 1;
+    transform: none;
+  }
+  /* Live dot holds a steady, fully-visible state (no breathe). */
+  .ui-breathe {
+    opacity: 1;
+    transform: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

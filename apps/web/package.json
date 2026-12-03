@@ -1,0 +1,44 @@
+{
+  "name": "@localgpt/web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack -H 127.0.0.1 -p 5116",
+    "dev:turbo": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 5116",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.80",
+    "@anthropic-ai/sdk": "^0.36.0",
+    "@localgpt/db": "workspace:*",
+    "@supabase/ssr": "^0.5.0",
+    "@supabase/supabase-js": "^2.45.0",
+    "@upstash/ratelimit": "^2.0.8",
+    "@upstash/redis": "^1.38.0",
+    "ai": "^6.0.191",
+    "next": "~15.5.0",
+    "posthog-node": "^5.35.5",
+    "react": "~19.0.0",
+    "react-dom": "~19.0.0",
+    "react-markdown": "^10.1.0",
+    "rehype-sanitize": "^6.0.0",
+    "voyageai": "^0.2.1",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.1.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.7.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.12.0",
+    "eslint-config-next": "~15.5.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

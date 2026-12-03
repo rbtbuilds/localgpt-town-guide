@@ -1,0 +1,30 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+.DS_Store
+dist/
+build/
+out/
+*.log
+coverage/
+.vscode/
+.idea/
+.pnpm-store/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+.claude/
+*.pem
+*.key
+
+# Supabase CLI local state
+packages/db/supabase/.branches/
+packages/db/supabase/.temp/
+
+# Eval output: keep the directory, ignore per-run results
+packages/evals/runs-batch/*/
+!packages/evals/runs-batch/.gitkeep
+packages/evals/tasks.generated.json
