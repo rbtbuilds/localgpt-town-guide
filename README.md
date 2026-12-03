@@ -79,7 +79,7 @@ Pipeline, in order (`apps/web/app/api/ask/route.ts`):
 4. Haiku routes the question as info, action or ambiguous. If the router fails, the request takes the info path, which has no tools.
 5. Info questions: voyage-3 embeds the query, `match_chunks` returns up to 8 chunks above a 0.25 similarity floor, Voyage rerank-2 keeps the best 4, and Claude Sonnet 4.6 streams an answer that names its sources.
 6. Action questions: Sonnet runs a tool loop capped at 5 steps and $0.05. When a cap is hit it returns a fixed message instead of making another model call.
-7. Haiku checks the answer against its sources. On the agent path this blocks a bad answer. On the streamed path it runs after the user already has the text, so it can only record a verdict.
+7. Haiku checks the answer against its sources. On the agent path this blocks a bad answer. On the streamed path it runs after the user already has the text, so it can only record a verdict; only answers it passes go into the semantic cache.
 
 Agent tools (`apps/web/lib/tools/`):
 
@@ -115,6 +115,7 @@ Known gaps:
 - On the streamed path the output check cannot retract an answer; there is no retraction UI.
 - The rate limiter keys on the first `X-Forwarded-For` value, which is only trustworthy behind a proxy that sets it.
 - `/api/booking` has no authentication.
+- The copied schema lets a signed-in merchant owner update every column of their own `merchants` row, including `status` and `sponsor_tier`. This repo has no sign-in and uses only the service-role key, so the policy is never reached here, but anything built on the schema should restrict it.
 
 More in [SECURITY.md](SECURITY.md).
 
@@ -123,7 +124,7 @@ More in [SECURITY.md](SECURITY.md).
 | Area | State |
 | --- | --- |
 | Demo mode, chat UI, source chips | Working, verified in this repo |
-| Typecheck, lint, 130 unit tests, production build | Passing in this repo |
+| Typecheck, lint, 133 unit tests, production build | Passing in this repo |
 | Local Supabase: migrations, towns seed, RPCs | Working, verified in this repo |
 | Corpus loading and chunking | Working, unit-tested; embedding into the database not run here |
 | Real RAG path, agent loop, guardrails, caches | Ran in the private deployment; not run here |

@@ -18,7 +18,7 @@ export default function AskPage() {
           Ask Weymouth anything.
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate">
-          Beaches, landmarks, getting around, tides and weather — answered
+          Beaches, landmarks, getting around, tides and weather, answered
           from a small guide corpus and live data tools, with sources. It only
           knows the town.
         </p>

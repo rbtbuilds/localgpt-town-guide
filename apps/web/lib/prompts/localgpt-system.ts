@@ -2,7 +2,7 @@
 // Anthropic prompt cache can hash it cleanly -- any tweak invalidates the
 // cache, so resist the urge to inline-vary copy at the call site.
 //
-// Spec source: docs/superpowers/specs/2026-05-28-localgpt-design.md §3 + §5.
+// Spec source: docs/superpowers/specs/2026-05-28-localgpt-design.md sec.3 + sec.5.
 
 import { COVERAGE_AREA_NAME } from "@/lib/geo/coverage";
 

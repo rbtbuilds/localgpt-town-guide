@@ -4,7 +4,7 @@
 // Output is a single token. We coerce to a known Intent and default to 'info'
 // on any parse miss -- the linear path is the safe fallback.
 //
-// Spec source: docs/superpowers/specs/2026-05-28-localgpt-design.md §4.
+// Spec source: docs/superpowers/specs/2026-05-28-localgpt-design.md sec.4.
 
 import Anthropic from "@anthropic-ai/sdk";
 

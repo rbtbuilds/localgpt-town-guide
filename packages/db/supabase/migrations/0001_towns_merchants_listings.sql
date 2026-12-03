@@ -46,7 +46,7 @@ create table public.listings (
   hero_image_url       text,
   gallery_jsonb        jsonb not null default '[]'::jsonb,
   merchant_name_cached text,   -- denormalized from merchants.name; maintained by trigger
-  -- GloriaFood widget IDs only, never raw HTML — eliminates XSS via merchant input.
+  -- GloriaFood widget IDs only, never raw HTML; eliminates XSS via merchant input.
   gloriafood_cuid      text,
   gloriafood_ruid      text,
   tags                 text[] not null default '{}',

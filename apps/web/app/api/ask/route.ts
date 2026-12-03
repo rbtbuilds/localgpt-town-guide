@@ -458,7 +458,7 @@ export async function POST(req: Request): Promise<Response> {
           rejected: true,
           reason: "agent:upstream_error",
           answer:
-            "LocalGPT hit a temporary snag — please try again in a moment.",
+            "LocalGPT hit a temporary snag. Please try again in a moment.",
           intent: "guardrail_reject",
           path: "rejected",
           sources: [],
@@ -758,11 +758,13 @@ export async function POST(req: Request): Promise<Response> {
         //    fire a second event flagged for manual review. The user
         //    already received the text -- v1 has no retraction UX
         //    (Phase 7 backlog).
+        let outputSafe = false;
         try {
           const og = await outputGuardrail(
             text,
             sources.map((s) => s.source_id),
           );
+          outputSafe = og.safe;
           if (!og.safe) {
             captureAsk(distinctId, {
               ...richTel,
@@ -773,25 +775,28 @@ export async function POST(req: Request): Promise<Response> {
             });
           }
         } catch {
-          /* best-effort */
+          /* best-effort audit; outputSafe stays false */
         }
 
-        // 4. Populate the semantic cache for the next similar query.
-        //    Only well-formed answers reach this point (errors short-
-        //    circuit before onFinish fires).
-        try {
-          await semanticStore(
-            {
-              query,
-              answer: text,
-              sources: sources as SemCacheSource[],
-              intent: "info",
-              path: "linear",
-            },
-            ttlForIntent("info", "linear"),
-          );
-        } catch {
-          /* best-effort */
+        // 4. Populate the semantic cache for the next similar query, but
+        //    only with an answer the output guardrail passed. The audit
+        //    cannot retract this response, yet a failing or unchecked
+        //    answer must not be replayed to later users from the cache.
+        if (outputSafe) {
+          try {
+            await semanticStore(
+              {
+                query,
+                answer: text,
+                sources: sources as SemCacheSource[],
+                intent: "info",
+                path: "linear",
+              },
+              ttlForIntent("info", "linear"),
+            );
+          } catch {
+            /* best-effort */
+          }
         }
       });
     },

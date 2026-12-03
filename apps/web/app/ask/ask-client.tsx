@@ -479,7 +479,7 @@ export function AskClient() {
             role="status"
             className="mb-4 rounded-2xl border border-sand bg-sand/40 px-4 py-3 text-sm text-harbour-navy"
           >
-            <span className="font-medium">Demo mode</span> — responses are
+            <span className="font-medium">Demo mode</span>: responses are
             canned examples, not model output. Real answers need API keys and a
             database (see{" "}
             <code className="rounded bg-chalk px-1 font-mono text-xs">
@@ -774,7 +774,7 @@ function ThreadTurn({ turn }: { turn: ConversationTurn }) {
             {turn.rejected ? (
               <p className="text-harbour-navy">
                 {turn.assistant ||
-                  "Sorry — I can only help with Weymouth questions."}
+                  "Sorry, I can only help with Weymouth questions."}
               </p>
             ) : turn.error ? (
               <p className="text-[color:var(--state-error)]">

@@ -16,7 +16,7 @@ export function slugify(input: string): string {
     .toLowerCase()
     .normalize("NFKD")
     // strip combining marks (accents) left by NFKD
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/&/g, " and ")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
@@ -39,14 +39,14 @@ const NAMED_ENTITIES: Record<string, string> = {
   quot: '"',
   apos: "'",
   nbsp: " ",
-  rsquo: "’",
-  lsquo: "‘",
-  rdquo: "”",
-  ldquo: "“",
+  rsquo: "\u2019",
+  lsquo: "\u2018",
+  rdquo: "\u201d",
+  ldquo: "\u201c",
   ndash: "-",
   mdash: "-",
   hellip: "...",
-  pound: "£",
+  pound: "\u00a3",
 };
 
 // Decode HTML entities (named + numeric, decimal & hex). Run twice by the

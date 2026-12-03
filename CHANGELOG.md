@@ -10,4 +10,5 @@ First public version, extracted from a private project.
 - `/api/booking` with validation, a per-IP limit and idempotent inserts.
 - Eight public-places guide pages, a Markdown loader and chunker, and a local Supabase setup on ports 55160 to 55169.
 - Eval harness with code graders, an LLM judge and 45 tasks.
+- The streamed answer path caches only answers that pass the output check (the private version cached them regardless).
 - Removed from the private version: sign-up, billing, CMS, merchant portal, Sentry, business data and git history.
